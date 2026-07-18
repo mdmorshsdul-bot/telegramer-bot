@@ -1,11 +1,12 @@
 import os
+import asyncio
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, filters, ContextTypes
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text("হাই! আমি টেলিগেরামের বট 🔥\nআমাকে YouTube/TikTok লিংক দাও। আমি ডাউনলোড করে দিব")
+    await update.message.reply_text("হাই আমি টেলিগ্রাম বট 🔥\nআমাকে YouTube/TikTok লিংক দাও। আমি ডাউনলোড করে দিব")
 
 async def download_video(update: Update, context: ContextTypes.DEFAULT_TYPE):
     url = update.message.text
@@ -16,4 +17,4 @@ app.add_handler(CommandHandler("start", start))
 app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, download_video))
 
 print("Bot is running...")
-app.run_polling()
+asyncio.run(app.run_polling())
